@@ -1,10 +1,10 @@
 # Deployment
 
-Production: https://biggieme.vercel.app
+Production: https://recallchat.vercel.app (the old https://biggieme.vercel.app still works)
 
 Vercel project: `biggieme`, team `forchatgptnik-gmailcoms-projects`.
 GitHub: https://github.com/he11OOwOr1d/biggieme
-Deployed source commit: `c1b4e9d4221f6c061d81d2587cf13b59231753fd`.
+Deployed source commit: `5898f7ab154fecaa60f86e456b2e4e4a2aaebd35` (9 December 2026, rename to Recall).
 Runtime: Node 24, Mumbai (`bom1`).
 
 The application does not require a demo access code. Vercel authentication remains
