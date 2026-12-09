@@ -18,7 +18,7 @@ test('HTTP app: signed sessions, access gate, real compatible adapter, streaming
   });
   await new Promise<void>(resolve => upstream.listen(0, '127.0.0.1', resolve));
   const providerPort = (upstream.address() as any).port;
-  const directory = mkdtempSync(join(tmpdir(), 'minimi-http-'));
+  const directory = mkdtempSync(join(tmpdir(), 'recall-http-'));
   const child = spawn(process.execPath, ['--import', 'tsx', 'server/index.ts', '--production'], {
     cwd: process.cwd(), env: { ...process.env, PORT: '0', HOST: '127.0.0.1', DATA_DIR: directory, OPENAI_API_KEY: '', ANTHROPIC_API_KEY: '', TAVILY_API_KEY: '', COMPATIBLE_API_KEY: 'fixture-only', COMPATIBLE_BASE_URL: `http://127.0.0.1:${providerPort}/v1`, COMPATIBLE_MODEL: 'fixture-model', DEFAULT_PROVIDER: 'compatible', MEMORY_EXTRACTION: 'false', APP_ACCESS_TOKEN: 'fixture-access' }, stdio: ['ignore', 'pipe', 'pipe'],
   });

@@ -1,4 +1,4 @@
-# minimi
+# Recall
 
 **The hard part is answering “what changed since our conversation?”** The agent must recover what was actually discussed, distinguish an old answer from a verified fact, and check current evidence. A fast answer to the wrong remembered question fails the task.
 

@@ -15,7 +15,7 @@ if (!['openai', 'anthropic', 'compatible'].includes(provider)) throw new Error('
 const modelOverride = process.argv.find(a => a.startsWith('--model='))?.slice('--model='.length);
 if (modelOverride) process.env[provider === 'openai' ? 'OPENAI_MODEL' : provider === 'anthropic' ? 'ANTHROPIC_MODEL' : 'COMPATIBLE_MODEL'] = modelOverride;
 const config = providers().find(p => p.id === provider)!;
-const directory = mkdtempSync(join(tmpdir(), 'minimi-live-'));
+const directory = mkdtempSync(join(tmpdir(), 'recall-live-'));
 const results: { check: string; status: 'PASS' | 'FAIL' | 'BLOCKED'; detail: string; ms: number }[] = [];
 const reportDir = resolve('test-results');
 const reportName = `live-${provider}`;

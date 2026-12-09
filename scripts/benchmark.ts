@@ -5,7 +5,7 @@ import { Store } from '../server/store.ts';
 import { timeContext } from '../server/time.ts';
 
 // Synthetic local-retrieval benchmark, not model/search latency or answer quality.
-const directory = mkdtempSync(join(tmpdir(), 'minimi-bench-'));
+const directory = mkdtempSync(join(tmpdir(), 'recall-bench-'));
 const store = new Store(directory);
 try {
   store.user('benchmark', 'UTC');

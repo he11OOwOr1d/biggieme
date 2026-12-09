@@ -1,6 +1,6 @@
 # Submission verification
 
-Checked 17 November 2026. Project: minimi.
+Checked 17 November 2026. Project: Recall (then named minimi).
 
 ## Result
 
