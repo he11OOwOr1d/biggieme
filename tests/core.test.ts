@@ -11,7 +11,7 @@ import { MockLanguageModelV4 } from 'ai/test';
 
 const now = new Date('2026-11-15T10:00:00Z');
 function fixture(t: any) {
-  const directory = mkdtempSync(join(tmpdir(), 'minimi-test-'));
+  const directory = mkdtempSync(join(tmpdir(), 'recall-test-'));
   const store = new Store(directory); store.user('alice', 'Asia/Kolkata'); store.user('bob', 'UTC');
   t.after(() => { store.close(); rmSync(directory, { recursive: true, force: true }); });
   return store;

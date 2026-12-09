@@ -18,6 +18,11 @@ browser identity. Each request reloads a fresh copy; conditional ETag writes
 prevent silent lost updates. This is small-demo storage, not a high-traffic database.
 Existing local chat histories were not imported.
 
+The app was renamed from minimi to Recall in December 2026. Storage identifiers
+keep the old name on purpose: the `minimi_user` and `minimi_access` cookies, the
+`minimi/users/<id>.sqlite` Blob keys and the `minimi.sqlite` file name. Renaming
+them would detach every existing browser from its saved conversations.
+
 Verified 17 November 2026:
 
 - Build and all 23 automated tests pass; npm audit reports zero vulnerabilities.

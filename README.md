@@ -1,4 +1,4 @@
-# minimi
+# Recall
 
 A small chat agent with one web-search tool, date-aware conversation recall, and a bounded user profile.
 

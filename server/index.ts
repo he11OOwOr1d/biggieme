@@ -19,7 +19,7 @@ const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const snapshots = process.env.STORAGE_MODE === 'blob';
 if (process.env.VERCEL && !snapshots) throw new Error('Vercel requires STORAGE_MODE=blob for durable storage.');
 if (snapshots && !process.env.SESSION_SECRET) throw new Error('Set SESSION_SECRET for stable signed sessions.');
-const dataDir = resolve(process.env.DATA_DIR || (snapshots ? join(tmpdir(), 'minimi-runtime') : join(root, 'data')));
+const dataDir = resolve(process.env.DATA_DIR || (snapshots ? join(tmpdir(), 'recall-runtime') : join(root, 'data')));
 mkdirSync(dataDir, { recursive: true });
 const secretFile = join(dataDir, '.session-secret');
 if (!process.env.SESSION_SECRET && !existsSync(secretFile)) writeFileSync(secretFile, randomBytes(32).toString('hex'), { mode: 0o600 });
@@ -107,7 +107,7 @@ app.delete('/api/sessions/:id', async (req, res) => {
 });
 app.get('/api/sessions/:id/export', (req, res) => {
   if (!store.owns(res.locals.user, req.params.id)) return res.status(404).json({ error: 'Conversation not found' });
-  res.type('application/x-ndjson').attachment(`minimi-${req.params.id}.jsonl`).send(store.jsonl(res.locals.user, req.params.id));
+  res.type('application/x-ndjson').attachment(`recall-${req.params.id}.jsonl`).send(store.jsonl(res.locals.user, req.params.id));
 });
 app.get('/api/memory', (_req, res) => res.json({ facts: store.facts(res.locals.user), characters: store.profile(res.locals.user).length, limit: 1600 }));
 app.delete('/api/memory/:key', async (req, res) => { store.forget(res.locals.user, req.params.key); await save(res); res.json({ ok: true }); });
@@ -180,7 +180,7 @@ if (!process.env.VERCEL) {
 const httpServer = app.listen(port, host);
 httpServer.on('listening', () => {
   const address = httpServer.address(); const listeningPort = typeof address === 'object' && address ? address.port : port;
-  console.log(`minimi is ready at http://${host}:${listeningPort}`);
-}).on('error', error => { console.error(`Could not start minimi: ${error.message}`); process.exit(1); });
+  console.log(`Recall is ready at http://${host}:${listeningPort}`);
+}).on('error', error => { console.error(`Could not start Recall: ${error.message}`); process.exit(1); });
 
 }

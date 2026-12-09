@@ -26,7 +26,7 @@ const blobIO: SnapshotIO = {
 export async function openSnapshot(user: string, io: SnapshotIO = blobIO) {
   if (!/^[a-f0-9-]{36}$/i.test(user)) throw new Error('Invalid snapshot identity');
   const key = `minimi/users/${user}.sqlite`;
-  const directory = mkdtempSync(join(tmpdir(), 'minimi-request-'));
+  const directory = mkdtempSync(join(tmpdir(), 'recall-request-'));
   let store: Store | undefined; let closed = false;
   try {
     const existing = await io.read(key);
