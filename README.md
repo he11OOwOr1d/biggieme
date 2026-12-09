@@ -4,7 +4,7 @@ A small chat agent with one web-search tool, date-aware conversation recall, and
 
 ## Live demo
 
-Open **[biggieme.vercel.app](https://biggieme.vercel.app)**. No demo access code is required.
+Open **[recallchat.vercel.app](https://recallchat.vercel.app)**. No demo access code is required.
 
 The hosted demo uses Groq and Tavily; reviewers do not need to provide API keys.
 It shares the owner's provider quota, so a rate-limit message may require waiting
